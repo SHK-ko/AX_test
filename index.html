@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AX 확산센터 | 무료 AI 전환 준비도 진단</title>
+    <meta
+      name="description"
+      content="중소기업의 AI 전환 준비도와 구성원 AI 역량을 진단하고 맞춤형 훈련 로드맵과 상담으로 연결합니다."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-elevated="false">
+      <a class="brand" href="#top" aria-label="AX 확산센터 홈">
+        <span class="brand-mark">AX</span>
+        <span>
+          <strong>중소기업 AI 훈련확산센터</strong>
+          <small>AX Readiness Check</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#overview">사업소개</a>
+        <a href="#benefits">혜택</a>
+        <a href="#diagnosis">진단</a>
+        <a href="#process">프로세스</a>
+        <a href="#apply">신청</a>
+      </nav>
+      <a class="header-cta" href="#diagnosis">무료 진단</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas id="signalCanvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">2026 중소기업 AI 전환 지원</p>
+          <h1 id="hero-title">무료 AI 전환 준비도 진단</h1>
+          <p class="hero-copy">
+            우리 회사의 데이터, 인프라, 조직 역량을 빠르게 점검하고
+            AI 훈련 코치와 함께 맞춤형 AX 로드맵을 설계하세요.
+          </p>
+          <div class="hero-actions" aria-label="주요 행동">
+            <a class="button primary" href="#diagnosis">진단 시작하기</a>
+            <a class="button secondary" href="#overview">사업 소개 보기</a>
+          </div>
+          <dl class="hero-metrics" aria-label="핵심 지원 내용">
+            <div>
+              <dt>100%</dt>
+              <dd>국비 지원 컨설팅</dd>
+            </div>
+            <div>
+              <dt>1:1</dt>
+              <dd>AI 훈련 코치 지원</dd>
+            </div>
+            <div>
+              <dt>4주</dt>
+              <dd>진단부터 로드맵까지</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="quick-band" aria-label="페이지 핵심 안내">
+        <div class="quick-band-inner">
+          <p>AI 도입 수요가 있는 중소기업을 대상으로 준비도 진단, 방문 컨설팅, PBL 훈련 로드맵 수립을 지원합니다.</p>
+          <a href="#apply">상담 신청</a>
+        </div>
+      </section>
+
+      <section class="section overview-section" id="overview" aria-labelledby="overview-title">
+        <div class="overview-layout">
+          <div class="section-heading compact">
+            <p class="eyebrow">사업 소개</p>
+            <h2 id="overview-title">AI를 도입하고 싶지만 어디서 시작할지 막막한 중소기업을 위한 실행 지원 사업입니다</h2>
+            <p>
+              중소기업 AI 훈련확산센터는 단순 교육 안내가 아니라, 기업의 업무 현황과 데이터 수준을 진단한 뒤
+              현장에서 바로 적용할 수 있는 AI 훈련 과제와 실행 로드맵을 함께 설계합니다.
+            </p>
+          </div>
+          <div class="overview-panel">
+            <p class="panel-kicker">사업의 핵심 역할</p>
+            <h3>진단에서 끝나지 않고 훈련 실행까지 연결합니다</h3>
+            <p>
+              기업별 AI 도입 준비도, 구성원 역량, 업무 데이터 보유 현황을 종합적으로 확인하고
+              AI 훈련 코치가 현장 방문을 통해 실무형 과제를 구체화합니다.
+            </p>
+            <dl class="overview-stats">
+              <div>
+                <dt>진단</dt>
+                <dd>AI 준비도와 개인 역량 수준 파악</dd>
+              </div>
+              <div>
+                <dt>컨설팅</dt>
+                <dd>현장 방문 기반 활용 과제 발굴</dd>
+              </div>
+              <div>
+                <dt>훈련</dt>
+                <dd>PBL, S-OJT, 자체훈련 연계</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="support-grid" aria-label="사업 지원 범위">
+          <article>
+            <span>01</span>
+            <h3>AI 도입 준비도 진단</h3>
+            <p>
+              경영진 리더십, 데이터 현황, IT 인프라, 조직 문화, 예산, 프로세스, 외부 협력 수준을 점검합니다.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>구성원 AI 역량 진단</h3>
+            <p>
+              AI 기본 이해, 도구 활용, 데이터 이해, 직무 적용, 조직 확산 역량을 확인해 훈련 난이도를 조정합니다.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>현장 맞춤형 컨설팅</h3>
+            <p>
+              AI 훈련 코치가 기업의 실제 업무와 보유 데이터를 기준으로 우선 적용 과제와 훈련 방향을 정리합니다.
+            </p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>훈련 로드맵 수립</h3>
+            <p>
+              PBL 훈련, S-OJT, 사업주 자체훈련 등 기업 상황에 맞는 후속 훈련 경로와 실행 순서를 제안합니다.
+            </p>
+          </article>
+        </div>
+
+        <div class="deliverables" aria-label="사업 산출물">
+          <div>
+            <p class="eyebrow">지원 후 기대 산출물</p>
+            <h3>기업이 바로 다음 행동을 결정할 수 있는 자료를 남깁니다</h3>
+          </div>
+          <ul>
+            <li>기업 AI 준비도 및 개인 역량 진단 결과</li>
+            <li>업무별 AI 적용 후보 과제와 우선순위</li>
+            <li>보유 데이터 점검 결과와 추가 수집 방향</li>
+            <li>PBL 또는 S-OJT 연계 훈련 로드맵</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="benefits" aria-labelledby="benefits-title">
+        <div class="section-heading">
+          <p class="eyebrow">사업 핵심 혜택</p>
+          <h2 id="benefits-title">AI 전환을 실행 가능한 훈련 계획으로 바꿉니다</h2>
+          <p>
+            컨설팅 비용 지원만 강조하는 사업이 아니라, 기업이 실제로 AI를 써볼 수 있도록
+            과제 정의, 훈련 방식, 후속 제도 연계를 함께 설계합니다.
+          </p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <span class="icon-chip">01</span>
+            <h3>100% 국비 지원</h3>
+            <p>AI 도입 준비도 진단과 맞춤형 컨설팅을 비용 부담 없이 시작할 수 있습니다.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-chip green">02</span>
+            <h3>AI 훈련 코치 1:1 지원</h3>
+            <p>AI 코치와 내부 전문가가 현장을 방문해 수요, 데이터, 업무 병목을 함께 확인합니다.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-chip amber">03</span>
+            <h3>PBL 기반 현장 과제</h3>
+            <p>품질, 공정, 수요 예측, 문서 자동화처럼 기업의 실제 문제를 훈련 과제로 전환합니다.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-chip coral">04</span>
+            <h3>후속 훈련 연계</h3>
+            <p>S-OJT, 사업주 자체훈련, 자체 AI 훈련과정으로 이어지는 실행 경로를 제안합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="target" aria-labelledby="target-title">
+        <div class="split-layout">
+          <div class="section-heading compact">
+            <p class="eyebrow">지원 대상</p>
+            <h2 id="target-title">AI 활용 의지가 있는 중소기업을 우선 지원합니다</h2>
+            <p>
+              상시근로자 20인 이상 기업, AX 사업 참여기업, 능력개발클리닉 인프라 보유 기업을
+              우선 검토합니다. 20인 미만 기업도 데이터 기반 업무와 활용 의지가 명확하면 상담 가능합니다.
+            </p>
+          </div>
+          <div class="target-list" aria-label="지원 대상 체크리스트">
+            <div>
+              <strong>AI 도입 수요</strong>
+              <span>반복 업무, 예측, 품질, 고객 대응 등 개선 과제가 있는 기업</span>
+            </div>
+            <div>
+              <strong>데이터 활용 가능성</strong>
+              <span>업무 데이터가 있거나 수집 체계를 만들 준비가 된 기업</span>
+            </div>
+            <div>
+              <strong>훈련 실행 의지</strong>
+              <span>담당자와 현업 부서가 함께 참여할 수 있는 기업</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section diagnosis-section" id="diagnosis" aria-labelledby="diagnosis-title">
+        <div class="section-heading">
+          <p class="eyebrow">자가진단</p>
+          <h2 id="diagnosis-title">기업 준비도와 개인 역량을 함께 점검하세요</h2>
+          <p>
+            각 문항을 1점부터 5점까지 선택하면 준비도 레벨, 취약 영역, 추천 후속 액션을 바로 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="diagnosis-shell">
+          <div class="diagnosis-toolbar">
+            <div class="segmented" role="tablist" aria-label="진단 유형 선택">
+              <button class="segment is-active" type="button" role="tab" aria-selected="true" data-tab="company">
+                기업 준비도
+              </button>
+              <button class="segment" type="button" role="tab" aria-selected="false" data-tab="personal">
+                개인 역량
+              </button>
+            </div>
+            <button class="icon-button" type="button" id="resetDiagnosis" aria-label="진단 초기화" title="진단 초기화">
+              ↻
+            </button>
+          </div>
+
+          <div class="diagnosis-content">
+            <form class="question-panel" id="diagnosisForm" aria-label="AI 진단 문항"></form>
+            <aside class="result-panel" aria-live="polite" aria-label="진단 결과">
+              <div class="result-score">
+                <span class="score-label">현재 점수</span>
+                <strong id="scoreValue">0</strong>
+                <span id="scoreTotal">/ 70</span>
+              </div>
+              <div class="score-meter" aria-hidden="true">
+                <span id="scoreMeter"></span>
+              </div>
+              <div class="level-block">
+                <span class="score-label">예상 레벨</span>
+                <h3 id="levelTitle">문항을 선택해 주세요</h3>
+                <p id="levelDescription">응답이 쌓이면 맞춤형 추천이 표시됩니다.</p>
+              </div>
+              <div class="insight-block">
+                <h4>우선 점검 영역</h4>
+                <ul id="weakAreas">
+                  <li>아직 계산할 응답이 없습니다.</li>
+                </ul>
+              </div>
+              <div class="recommend-block">
+                <h4>추천 후속 액션</h4>
+                <p id="recommendation">진단 완료 후 상담 신청서에 결과 요약이 자동 반영됩니다.</p>
+              </div>
+              <a class="button primary full" href="#apply" id="resultApplyLink">결과로 상담 신청하기</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process" aria-labelledby="process-title">
+        <div class="section-heading">
+          <p class="eyebrow">운영 프로세스</p>
+          <h2 id="process-title">진단 이후에는 방문 컨설팅과 로드맵 수립으로 이어집니다</h2>
+        </div>
+        <ol class="process-timeline">
+          <li>
+            <span>1</span>
+            <div>
+              <h3>사전 진단</h3>
+              <p>기업 준비도, 개인 역량, AI 활용 수요를 확인합니다.</p>
+            </div>
+          </li>
+          <li>
+            <span>2</span>
+            <div>
+              <h3>협약 및 팀 구성</h3>
+              <p>담당자, 현업 부서, AI 훈련 코치의 역할을 정합니다.</p>
+            </div>
+          </li>
+          <li>
+            <span>3</span>
+            <div>
+              <h3>현장 방문 컨설팅</h3>
+              <p>최소 2회 대면 방문을 통해 데이터와 업무 과제를 검토합니다.</p>
+            </div>
+          </li>
+          <li>
+            <span>4</span>
+            <div>
+              <h3>훈련 로드맵 확정</h3>
+              <p>PBL, S-OJT, 자체훈련 등 후속 훈련 경로를 제안합니다.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section pbl-section" aria-labelledby="pbl-title">
+        <div class="pbl-copy">
+          <p class="eyebrow">PBL 훈련</p>
+          <h2 id="pbl-title">현장 문제를 AI 훈련 과제로 바꿉니다</h2>
+          <p>
+            이론 중심 교육이 아니라, 기업의 실제 데이터를 기반으로 업무 문제를 정의하고
+            해결안을 만드는 프로젝트형 훈련을 지향합니다.
+          </p>
+        </div>
+        <div class="usecase-grid">
+          <article>
+            <h3>품질 관리</h3>
+            <p>불량 패턴 분석, 검사 자동화, 이상 탐지 과제 발굴</p>
+          </article>
+          <article>
+            <h3>공정 최적화</h3>
+            <p>설비 데이터 기반 병목 파악, 생산 조건 추천</p>
+          </article>
+          <article>
+            <h3>수요 예측</h3>
+            <p>매출, 재고, 발주 데이터를 활용한 예측 모델 실습</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="apply" aria-labelledby="apply-title">
+        <div class="apply-layout">
+          <div class="section-heading compact">
+            <p class="eyebrow">상담 신청</p>
+            <h2 id="apply-title">진단 결과를 바탕으로 방문 컨설팅을 신청하세요</h2>
+            <p>
+              입력한 내용은 상담 준비용 요약으로 정리됩니다. 실제 접수 시스템 연동 전까지는
+              담당자가 확인할 수 있는 신청 데이터 구조를 확정하는 데 활용할 수 있습니다.
+            </p>
+            <div class="diagnosis-summary" id="diagnosisSummary">
+              아직 반영된 진단 결과가 없습니다.
+            </div>
+          </div>
+          <form class="apply-form" id="applyForm" aria-label="상담 신청 폼">
+            <label>
+              <span>기업명</span>
+              <input type="text" name="companyName" required placeholder="예: 주식회사 에이엑스" />
+            </label>
+            <label>
+              <span>담당자명</span>
+              <input type="text" name="managerName" required placeholder="예: 홍길동" />
+            </label>
+            <label>
+              <span>연락처</span>
+              <input type="tel" name="phone" required placeholder="예: 010-1234-5678" />
+            </label>
+            <label>
+              <span>업종</span>
+              <select name="industry" required>
+                <option value="">선택</option>
+                <option>제조</option>
+                <option>서비스</option>
+                <option>유통/물류</option>
+                <option>IT/소프트웨어</option>
+                <option>기타</option>
+              </select>
+            </label>
+            <label>
+              <span>상시근로자 수</span>
+              <select name="employees" required>
+                <option value="">선택</option>
+                <option>20인 미만</option>
+                <option>20~49인</option>
+                <option>50~99인</option>
+                <option>100인 이상</option>
+              </select>
+            </label>
+            <label>
+              <span>AI 관심 분야</span>
+              <select name="interest" required>
+                <option value="">선택</option>
+                <option>품질 관리</option>
+                <option>공정 최적화</option>
+                <option>수요/매출 예측</option>
+                <option>고객 응대 자동화</option>
+                <option>문서/사무 자동화</option>
+              </select>
+            </label>
+            <label class="full-field">
+              <span>보유 데이터 및 문의 내용</span>
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="예: 생산 설비 데이터는 있으나 분석 경험이 부족합니다."
+              ></textarea>
+            </label>
+            <button class="button primary full" type="submit">상담 신청 내용 확인</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>중소기업 AI 훈련확산센터 AX 진단 랜딩 페이지 초안</p>
+      <a href="#top">맨 위로</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
