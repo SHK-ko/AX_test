@@ -972,6 +972,20 @@ textarea {
   min-height: 24px;
 }
 
+.form-status[data-state="pending"] {
+  color: var(--blue-dark);
+}
+
+.form-status[data-state="error"] {
+  color: #b42318;
+}
+
+.apply-form button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+}
+
 .site-footer {
   align-items: center;
   background: #ffffff;

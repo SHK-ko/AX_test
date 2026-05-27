@@ -353,19 +353,57 @@ function resetActiveDiagnosis() {
   renderQuestions();
 }
 
-function renderApplicationSummary(formData) {
+function getDiagnosisPayload() {
   const results = ["company", "personal"].map((type) => state.results[type]).filter(Boolean);
-  const resultText = results.length
-    ? results.map((result) => `${result.label} ${result.levelTitle}, ${result.score}/${result.maxScore}점`).join(" / ")
-    : "진단 결과 미반영";
+  const resultText = results.length ? results.map(formatDiagnosisResult).join(" / ") : "진단 결과 미반영";
+  const byType = Object.fromEntries(results.map((result) => [result.type, formatDiagnosisResult(result)]));
 
-  return [
-    `상담 신청 준비 완료: ${formData.get("companyName")}`,
-    `담당자: ${formData.get("managerName")} / ${formData.get("phone")}`,
-    `업종: ${formData.get("industry")} / 직원 수: ${formData.get("employees")}`,
-    `관심 분야: ${formData.get("interest")}`,
-    `진단 요약: ${resultText}`,
-  ].join(" | ");
+  return {
+    summary: resultText,
+    company: byType.company || "",
+    personal: byType.personal || "",
+    results,
+  };
+}
+
+function formatDiagnosisResult(result) {
+  const weakText = result.weakAreas.length ? result.weakAreas.join(", ") : "추가 응답 필요";
+  return `${result.label} ${result.levelTitle}, ${result.score}/${result.maxScore}점, 우선 점검: ${weakText}`;
+}
+
+function getSubmitEndpoint() {
+  const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  return isLocal ? "https://ax-test-omega.vercel.app/api/submit" : "/api/submit";
+}
+
+function buildApplicationPayload(formData) {
+  return {
+    companyName: formData.get("companyName"),
+    managerName: formData.get("managerName"),
+    phone: formData.get("phone"),
+    industry: formData.get("industry"),
+    employees: formData.get("employees"),
+    interest: formData.get("interest"),
+    message: formData.get("message"),
+    diagnosis: getDiagnosisPayload(),
+  };
+}
+
+async function submitApplication(payload) {
+  const response = await fetch(getSubmitEndpoint(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || !data.ok) {
+    const error = new Error(data.message || "상담 신청 저장에 실패했습니다.");
+    error.code = data.code;
+    throw error;
+  }
+
+  return data;
 }
 
 form.addEventListener("change", (event) => {
@@ -384,10 +422,34 @@ segments.forEach((segment) => {
 
 resetButton.addEventListener("click", resetActiveDiagnosis);
 
-applyForm.addEventListener("submit", (event) => {
+applyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const formData = new FormData(applyForm);
-  formStatus.textContent = renderApplicationSummary(formData);
+  const payload = buildApplicationPayload(formData);
+  const submitButton = applyForm.querySelector('button[type="submit"]');
+  const originalButtonText = submitButton.textContent;
+
+  formStatus.dataset.state = "pending";
+  formStatus.textContent = "상담 신청 내용을 저장하고 있습니다.";
+  submitButton.disabled = true;
+  submitButton.textContent = "저장 중";
+
+  try {
+    await submitApplication(payload);
+    formStatus.dataset.state = "success";
+    formStatus.textContent = "상담 신청이 저장되었습니다. 담당자가 확인 후 연락드리겠습니다.";
+    applyForm.reset();
+  } catch (error) {
+    formStatus.dataset.state = "error";
+    formStatus.textContent =
+      error.code === "CONFIG_MISSING"
+        ? "스프레드시트 연동 설정이 필요합니다. 관리자에게 문의해 주세요."
+        : "저장 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
+    console.error(error);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 });
 
 window.addEventListener("scroll", () => {
